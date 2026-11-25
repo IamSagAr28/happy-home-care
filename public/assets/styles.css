@@ -184,3 +184,8 @@ body{color:var(--azure);background:#fff}
 @media(max-width:980px){.brand-logo-window{height:60px}.brand-logo-window .brand-logo{width:308px;height:308px;left:-57.5px;top:-135px}}
 @media(max-width:760px){.brand-logo-window{height:53px}.brand-logo-window .brand-logo{width:226px;height:226px;left:-42.3px;top:-98px}}
 @media(max-width:390px){.brand-logo-window{height:44px}.brand-logo-window .brand-logo{width:169px;height:169px;left:-31.6px;top:-72px}}
+
+/* Keep outlined CTAs readable before hover on both light and white sections. */
+.button.button-outline{background:var(--white);color:var(--azure);border-color:var(--azure)}
+.services .button.button-outline{background:var(--white);color:var(--azure);border-color:var(--turquoise)}
+.button.button-outline:hover,.services .button.button-outline:hover{background:var(--turquoise);color:var(--azure);border-color:var(--turquoise)}
