@@ -13,6 +13,6 @@ CREATE TABLE IF NOT EXISTS members (
 INSERT INTO settings (setting_key, setting_value) VALUES
   ('phone', '+91 81440 01842'),
   ('phone_link', '918144001842'),
-  ('email', 'mail2rakeshpandit@gmail.com'),
+  ('email', 'happycare.info@gmail.com'),
   ('hero_title', 'Elevated Care. Right at Home.')
 ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value);

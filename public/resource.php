@@ -15,7 +15,7 @@ if (!$article) {
 $brand = setting('site_name', 'HAPPY HOME CARE');
 $phone = setting('phone', '463-283-3060');
 $phoneLink = setting('phone_link', '4632833060');
-$email = setting('email', 'mail2rakeshpandit@gmail.com');
+$email = setting('email', 'happycare.info@gmail.com');
 $whatsappLink = 'https://wa.me/' . preg_replace('/\D/', '', $phoneLink) . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
 $lang = current_language();
 $logo = brand_logo_html($lang);

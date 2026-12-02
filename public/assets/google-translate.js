@@ -13,7 +13,7 @@
     'happy home care',
     'elevated care. right at home.',
     'elevated care. right at home',
-    'mail2rakeshpandit@gmail.com',
+    'happycare.info@gmail.com',
     '463-283-3060',
     '4632833060'
   ]);

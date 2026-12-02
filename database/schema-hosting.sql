@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS inquiries (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY 
 CREATE TABLE IF NOT EXISTS applications (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, first_name VARCHAR(100) NOT NULL, last_name VARCHAR(100) NOT NULL, email VARCHAR(190) NOT NULL, role VARCHAR(140) NOT NULL, status ENUM('new','reviewing','contacted','closed') NOT NULL DEFAULT 'new', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX applications_status (status, created_at)) ENGINE=InnoDB;
 
 INSERT IGNORE INTO settings (setting_key,setting_value) VALUES
-('site_name','HAPPY HOME CARE'),('phone','463-283-3060'),('phone_link','4632833060'),('email','mail2rakeshpandit@gmail.com'),('hero_title','Elevated Care. Right at Home.'),('hero_intro','Compassionate, professional in-home care for seniors and adults. We make it easier to live safely, comfortably, and happily at home.');
+('site_name','HAPPY HOME CARE'),('phone','463-283-3060'),('phone_link','4632833060'),('email','happycare.info@gmail.com'),('hero_title','Elevated Care. Right at Home.'),('hero_intro','Compassionate, professional in-home care for seniors and adults. We make it easier to live safely, comfortably, and happily at home.');
 INSERT IGNORE INTO services (title,slug,summary,icon,sort_order) VALUES
 ('Personal care','personal-care','Help with daily things, with dignity. Some days, you just need a bit of extra help. Our caregivers support your loved ones with daily activities like bathing, grooming, dressing, and moving safely around their home.','☀',1),
 ('Companion care','companion-care','Good company makes a good day. The presence of our companions brings conversation, activities and friendliness—all that your loved ones need when they’re feeling lonely.','♡',2),
