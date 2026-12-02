@@ -37,8 +37,8 @@ $like = '%' . $query . '%'; $locationStmt->execute([$query,'',$like,$like,$like,
 $notice = get_flash();
 $lang = current_language();
 $brand = tr('brand_name');
-$phone = setting('phone', '+91 81440 01842');
-$phoneLink = setting('phone_link', '918144001842');
+$phone = setting('phone', '463-283-3060');
+$phoneLink = setting('phone_link', '4632833060');
 $email = setting('email','mail2rakeshpandit@gmail.com');
 $whatsappLink = 'https://wa.me/' . preg_replace('/\D/', '', $phoneLink) . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
 $logo = brand_logo_html($lang);

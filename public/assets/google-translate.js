@@ -14,8 +14,8 @@
     'elevated care. right at home.',
     'elevated care. right at home',
     'mail2rakeshpandit@gmail.com',
-    '+91 81440 01842',
-    '918144001842'
+    '463-283-3060',
+    '4632833060'
   ]);
 
   function isBrandProtected(str) {

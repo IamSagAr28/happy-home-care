@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS inquiries (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY 
 CREATE TABLE IF NOT EXISTS applications (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, first_name VARCHAR(100) NOT NULL, last_name VARCHAR(100) NOT NULL, email VARCHAR(190) NOT NULL, role VARCHAR(140) NOT NULL, status ENUM('new','reviewing','contacted','closed') NOT NULL DEFAULT 'new', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX applications_status (status, created_at)) ENGINE=InnoDB;
 
 INSERT IGNORE INTO settings (setting_key,setting_value) VALUES
-('site_name','HAPPY HOME CARE'),('phone','+91 81440 01842'),('phone_link','918144001842'),('email','mail2rakeshpandit@gmail.com'),('hero_title','Elevated Care. Right at Home.'),('hero_intro','Compassionate, professional in-home care for seniors and adults. We make it easier to live safely, comfortably, and happily at home.');
+('site_name','HAPPY HOME CARE'),('phone','463-283-3060'),('phone_link','4632833060'),('email','mail2rakeshpandit@gmail.com'),('hero_title','Elevated Care. Right at Home.'),('hero_intro','Compassionate, professional in-home care for seniors and adults. We make it easier to live safely, comfortably, and happily at home.');
 INSERT IGNORE INTO services (title,slug,summary,icon,sort_order) VALUES
 ('Personal care','personal-care','Help with daily things, with dignity. Some days, you just need a bit of extra help. Our caregivers support your loved ones with daily activities like bathing, grooming, dressing, and moving safely around their home.','☀',1),
 ('Companion care','companion-care','Good company makes a good day. The presence of our companions brings conversation, activities and friendliness—all that your loved ones need when they’re feeling lonely.','♡',2),
@@ -20,7 +20,7 @@ INSERT IGNORE INTO services (title,slug,summary,icon,sort_order) VALUES
 ('Respite care','respite-care','You can rest. We’ve got them. It’s important to take a break as a caregiver. Respite care gives you the time to rest, work, travel or simply recharge, knowing a trusted professional is taking care of your loved one for anywhere from a few hours to a few weeks. We support you with short breaks, planned time away and last-minute care assistance.','⌂',4),
 ('Recovery at home','recovery-at-home','That means you’ll have access to our recovery team while you heal at home. We help with the everyday support that makes those first weeks safer and easier, working alongside your loved ones’ care team, including help moving around safely, meals and hydration, and medication reminders.','✚',5),
 ('24-hour care','24-hour-care','A professional caregiver is always there! When needs go beyond a few hours, around-the-clock care gives constant support, including overnight and live-in options, so your family can rest easier. Including overnight assistance · help at any hour · live-in options · a consistent caregiver team · safety and supervision','◷',6);
-INSERT IGNORE INTO locations (state,city,address,zip_code,phone) VALUES ('Indiana','Greenwood','749 Commerce Pkwy Suite B','46143','+91 81440 01842');
+INSERT IGNORE INTO locations (state,city,address,zip_code,phone) VALUES ('Indiana','Greenwood','749 Commerce Pkwy Suite B','46143','463-283-3060');
 INSERT IGNORE INTO resources (category,title,summary,body,button_label,read_time,icon) VALUES
 ('Family guide','What Medicare won’t cover, and what to do about it','Understand the difference between skilled care Medicare may cover and long-term personal care, plus options families can explore.','“Mom had a fall; can I call someone for her?”
 

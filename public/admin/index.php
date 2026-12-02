@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $allowed=$page==='inquiries'?['new','contacted','closed']:['new','reviewing','contacted','closed']; $status=(string)($_POST['status']??''); if(!in_array($status,$allowed,true)) throw new InvalidArgumentException('Choose a valid status.');
         $table=$page==='inquiries'?'inquiries':'applications'; $stmt=db()->prepare("UPDATE `$table` SET status=? WHERE id=?"); $stmt->execute([$status,(int)($_POST['id']??0)]); flash('Submission status updated.');
       } elseif ($action==='save_settings') {
-        $allowed=['phone','phone_link','email','hero_intro']; $stmt=db()->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
+        $allowed=['phone','phone_link','email','hero_intro']; $driver=db()->getAttribute(PDO::ATTR_DRIVER_NAME); $stmt=db()->prepare($driver==='sqlite'?'INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON CONFLICT(setting_key) DO UPDATE SET setting_value=excluded.setting_value':'INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
         foreach($allowed as $key) $stmt->execute([$key,trim((string)($_POST[$key]??''))]); flash('Website details saved.');
       }
     } catch(Throwable $ex) { $error=$ex instanceof InvalidArgumentException?$ex->getMessage():'Could not save changes. Check that a unique URL slug is not already in use.'; }
