@@ -37,10 +37,11 @@ $like = '%' . $query . '%'; $locationStmt->execute([$query,'',$like,$like,$like,
 $notice = get_flash();
 $lang = current_language();
 $brand = tr('brand_name');
-$phone = setting('phone', '463-283-3060');
-$phoneLink = setting('phone_link', '4632833060');
+$phone = format_us_phone(setting('phone', '+1 463-283-3060'));
+$phoneDigits = us_phone_digits(setting('phone_link', '14632833060'));
+$phoneLink = $phoneDigits !== '' ? '+' . $phoneDigits : '';
 $email = setting('email','happycare.info@gmail.com');
-$whatsappLink = 'https://wa.me/' . preg_replace('/\D/', '', $phoneLink) . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
+$whatsappLink = 'https://wa.me/' . $phoneDigits . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
 $logo = brand_logo_html($lang);
 ?>
 <!doctype html>
@@ -296,7 +297,7 @@ $logo = brand_logo_html($lang);
             <small><?=e(tr_location_state($office['state']))?></small>
             <h3><?=e($office['city'])?>, <?=e(tr_location_state($office['state']))?></h3>
             <p><?=e($office['address'])?><br><?=e($office['city'])?>, <?=e(tr_location_state($office['state']))?> <?=e($office['zip_code'])?><br><?=e(tr_location_hours($office['hours']))?></p>
-            <a href="tel:<?=e(preg_replace('/\D/','',$office['phone']))?>"><?=e($office['phone'])?> ↗</a>
+            <a href="tel:+<?=e(us_phone_digits($office['phone']))?>"><?=e(format_us_phone($office['phone']))?> ↗</a>
           </div>
         </div>
       <?php endforeach; ?>

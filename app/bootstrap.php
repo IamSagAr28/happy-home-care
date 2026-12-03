@@ -80,6 +80,18 @@ function setting(string $key, string $default = ''): string {
     if ($settings === null) { try { $settings = db()->query('SELECT setting_key, setting_value FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR); } catch (Throwable) { $settings = []; } }
     return (string)($settings[$key] ?? $default);
 }
+function us_phone_digits(string $raw): string {
+    $digits = preg_replace('/\D/', '', $raw) ?? '';
+    return strlen($digits) === 10 ? '1' . $digits : $digits;
+}
+function format_us_phone(string $raw): string {
+    $trimmed = trim($raw);
+    if ($trimmed === '' || str_starts_with($trimmed, '+')) return $trimmed;
+    $digits = preg_replace('/\D/', '', $trimmed) ?? '';
+    if (strlen($digits) === 10) return '+1 ' . $trimmed;
+    if (strlen($digits) === 11 && str_starts_with($digits, '1')) return '+1 ' . substr($digits, 1, 3) . '-' . substr($digits, 4, 3) . '-' . substr($digits, 7);
+    return $trimmed;
+}
 function slugify(string $text): string { $s = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $text) ?? '', '-')); return $s ?: 'item-' . bin2hex(random_bytes(3)); }
 function brand_logo_html(?string $lang = null, string $extraClass = ''): string {
     $alt = 'HAPPY HOME CARE — Elevated Care. Right at Home.';

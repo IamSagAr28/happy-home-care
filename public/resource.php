@@ -13,10 +13,11 @@ if (!$article) {
     $article = null;
 }
 $brand = setting('site_name', 'HAPPY HOME CARE');
-$phone = setting('phone', '463-283-3060');
-$phoneLink = setting('phone_link', '4632833060');
+$phone = format_us_phone(setting('phone', '+1 463-283-3060'));
+$phoneDigits = us_phone_digits(setting('phone_link', '14632833060'));
+$phoneLink = $phoneDigits !== '' ? '+' . $phoneDigits : '';
 $email = setting('email', 'happycare.info@gmail.com');
-$whatsappLink = 'https://wa.me/' . preg_replace('/\D/', '', $phoneLink) . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
+$whatsappLink = 'https://wa.me/' . $phoneDigits . '?text=' . rawurlencode('Hello, I would like to know more about home care.');
 $lang = current_language();
 $logo = brand_logo_html($lang);
 ?>
