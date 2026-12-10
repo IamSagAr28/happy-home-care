@@ -506,7 +506,6 @@ $logo = brand_logo_html($lang);
       <a href="tel:<?=e($phoneLink)?>"><?=e(tr('call'))?></a>
       <a href="<?=e($whatsappLink)?>" target="_blank" rel="noopener">WhatsApp</a>
       <a href="/admin/login.php"><?=e(tr('admin_login'))?></a>
-      <a href="https://www.instagram.com/happyhomecare/" target="_blank" rel="noopener noreferrer">@happyhomecare</a>
     </div>
   </div>
   <div class="container footer-bottom">
