@@ -189,3 +189,4 @@ body{color:var(--azure);background:#fff}
 .button.button-outline{background:var(--white);color:var(--azure);border-color:var(--azure)}
 .services .button.button-outline{background:var(--white);color:var(--azure);border-color:var(--turquoise)}
 .button.button-outline:hover,.services .button.button-outline:hover{background:var(--turquoise);color:var(--azure);border-color:var(--turquoise)}
+.footer-credit{padding:0 0 18px;text-align:center;font-size:10px;color:rgba(255,255,255,.78);letter-spacing:.3px}
